@@ -13,3 +13,9 @@ build-backend = "hatchling.build"
 
 [project.scripts]
 bandcamp-dl = "bandcamp_downloader:main"
+
+# Bandcamp answers some curl-cffi releases with a "Client Challenge" page (0.17.0 does,
+# checked 2026-12-03). This keeps `uv sync` on a release known to get through; the
+# Dockerfile pins the same one through CURL_CFFI_VERSION.
+[tool.uv]
+constraint-dependencies = ["curl-cffi==0.15.0"]
